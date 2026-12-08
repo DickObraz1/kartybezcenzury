@@ -102,6 +102,9 @@ function obnovListu() {
   const nazev = $('[data-lista-nazev]'), c = $('[data-lista-cena]');
   if (nazev) nazev.textContent = p.nazev;
   if (c) c.textContent = cena;
+  // Doprava zdarma platí jen na základní hru a KOMPLET, ne na samotné rozšíření.
+  const dz = $('.lista-doprava');
+  if (dz) dz.style.visibility = p.id === 'mn' ? 'hidden' : '';
 }
 
 // ---------- plynulý posun na kotvu ----------

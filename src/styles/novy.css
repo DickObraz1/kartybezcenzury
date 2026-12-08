@@ -21,6 +21,11 @@ body:after{content:"";position:fixed;inset:0;background:url(/img/sum.png);opacit
 
 /* Black Friday zapnutý (bezi) / běžná podoba (bez) */
 html:not([data-stav=bezi]) .s-bezi,html[data-stav=bezi] .s-bez{display:none!important}
+html:not([data-xmas]) .x-on,html[data-xmas] .x-off{display:none!important}
+.doprava{margin:8px 0 10px;font-size:14px;line-height:1.35}
+.doprava b{display:inline-block;background:var(--y);color:#111;font-family:Anton,AntonZaloha,sans-serif;font-weight:400;font-size:17px;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px 2px;border-radius:6px;margin-right:4px}
+.vk-doprava{font-size:min(13vw,64px);line-height:1;margin:6px 0 8px;text-transform:uppercase}
+.lista-doprava{display:block;font-size:10px;font-weight:700;color:var(--y);text-transform:uppercase;letter-spacing:.06em}
 [hidden]{display:none!important}
 
 /* chromatický posun při rychlém scrollu (jen počítač) */

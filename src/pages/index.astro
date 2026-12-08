@@ -5,13 +5,15 @@ import Koupit from '../components/novy/Koupit.astro';
 import Odpocet from '../components/novy/Odpocet.astro';
 import Kod from '../components/novy/Kod.astro';
 import VelkyKod from '../components/novy/VelkyKod.astro';
-import { AKCE, ESHOP, PRODUKTY, KOMPLET_BEZNE, HRA, CENZUROVANE, TEXTY, cenaSKodem, dopln, kc, odkazProdukt } from '../content/texty';
+import { AKCE, DOPRAVA, ESHOP, PRODUKTY, KOMPLET_BEZNE, HRA, CENZUROVANE, TEXTY, cenaSKodem, dopln, kc, odkazProdukt } from '../content/texty';
 
 const T = TEXTY;
 const P = PRODUKTY;
 const start = Date.parse(AKCE.start);
 const konec = Date.parse(AKCE.konec);
 const zapnuto = AKCE.zapnuto;
+const xStart = Date.parse(DOPRAVA.start), xKonec = Date.parse(DOPRAVA.konec), xZapnuto = DOPRAVA.zapnuto;
+const D = TEXTY.doprava;
 const web = 'https://kartybezcenzury.cz';
 const og = `${web}/images/products/zaklad.jpg`;
 const kodSpan = '<span data-kod></span>';
@@ -53,13 +55,15 @@ const jsonLd = {
     <link rel="apple-touch-icon" href="/favicon.png">
   <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <script is:inline define:vars={{ start, konec, zapnuto }}>
+  <script is:inline define:vars={{ start, konec, zapnuto, xStart, xKonec, xZapnuto }}>
     // Jestli běží Black Friday, se rozhodne dřív, než se cokoli vykreslí.
     (function () {
       var q = new URLSearchParams(location.search), d = document.documentElement;
       var c = q.get('cas'), n = c ? Date.parse(c) : Date.now();
       if (isNaN(n)) n = Date.now();
       d.dataset.stav = zapnuto && n >= start && n <= konec ? 'bezi' : 'bez';
+      // Vánoční doprava zdarma
+      if (xZapnuto && n >= xStart && n <= xKonec) d.dataset.xmas = '1';
       try { if (!localStorage.getItem('kbc_souhlas') && !localStorage.getItem('cookieConsent')) d.dataset.ck = '1'; } catch (e) { d.dataset.ck = '1'; }
     })();
   </script>
@@ -77,14 +81,15 @@ const jsonLd = {
     <div class="obj krab mn o-mn" aria-hidden="true"><i class="t"></i><i class="s"></i><i class="f">MEZI<br>NOHAMA</i></div>
     <div class="obj krab o-kbc" role="img" aria-label={P.kbc.nazev}><i class="t"></i><i class="s"></i><i class="f">KARTY<br>BEZ<br>CENZURY</i></div>
     <canvas aria-hidden="true"></canvas>
-    <div class="paska p1" aria-hidden="true"><span class="s-bezi">{T.hero.paskyBf[0]}</span><span class="s-bez">{T.hero.pasky[0]}</span></div>
-    <div class="paska p2" aria-hidden="true"><span class="s-bezi">{T.hero.paskyBf[1]}</span><span class="s-bez">{T.hero.pasky[1]}</span></div>
+    <div class="paska p1" aria-hidden="true"><span class="s-bezi">{T.hero.paskyBf[0]}</span><span class="s-bez x-off">{T.hero.pasky[0]}</span><span class="s-bez x-on">{D.paska.repeat(2)}</span></div>
+    <div class="paska p2" aria-hidden="true"><span class="s-bezi">{T.hero.paskyBf[1]}</span><span class="s-bez x-off">{T.hero.pasky[1]}</span><span class="s-bez x-on">{D.paska.repeat(2)}</span></div>
     <button type="button" class="naklon" data-naklon hidden>{T.hero.naklon}</button>
   </div>
 
   <div class="offer">
     <div class="hp-nazev anton">{T.hero.nazev}</div>
     <Cena p={P.kbc} />
+    <p class="doprava x-on"><b>{D.stitek}</b> {D.stitekPod}</p>
     <div class="radek s-bezi">
       <Kod misto="hero" napoveda />
       <span class="hvezdy"><b>★★★★★</b>{T.hero.hodnoceni}</span>
@@ -92,12 +97,18 @@ const jsonLd = {
     <Koupit p={P.kbc} misto="hero" />
     <p class="pravni s-bezi" set:html={dopln(T.pravni, { kod: kodSpan })}></p>
     <p class="pravni hvezdy-radek s-bez"><b class="y">★★★★★</b> {T.hero.hodnoceni}</p>
+    <p class="pravni x-on">{D.pravni}</p>
   </div>
 </header>
 
 <main>
 <section class="velky-odpocet s-bezi" aria-label="Odpočet"><Odpocet velky /></section>
 <VelkyKod misto="velky-nahore" />
+<section class="velky-kod x-on" aria-label={D.velky}>
+  <p class="vk-nad">{D.nad}</p>
+  <p class="vk-doprava anton">{D.velky}</p>
+  <p class="vk-pod">{D.pod}</p>
+</section>
 
 <!-- ======================= ZAHRAJ SI KOLO ======================= -->
 <section class="sc hra dve" id="hra">
@@ -204,6 +215,7 @@ const jsonLd = {
       <p class="citat">„{T.komplet.citat}“</p>
       <p class="pod">{T.komplet.text}</p>
       <div class="pr"><b>{kc(P.komplet.cena)} Kč</b><s>{dopln(T.komplet.misto, { bezne: kc(KOMPLET_BEZNE) })}</s></div>
+      <p class="doprava x-on"><b>{D.stitek}</b> {D.stitekPod}</p>
       <a class="cta" href={odkazProdukt(P.komplet)} rel="noopener" data-eshop data-koupit data-produkt="komplet" data-misto="komplet">{dopln(T.komplet.tlacitko, { cena: kc(P.komplet.cena) })}</a>
     </div>
   </div>
@@ -269,8 +281,10 @@ const jsonLd = {
     <Odpocet velky />
     <VelkyKod misto="velky-zaver" />
     <Cena p={P.kbc} />
+    <p class="doprava x-on"><b>{D.stitek}</b> {D.stitekPod}</p>
     <Koupit p={P.kbc} misto="zaver" />
     <p class="pravni s-bezi" set:html={dopln(T.pravni, { kod: kodSpan })}></p>
+    <p class="pravni x-on">{D.pravni}</p>
   </div>
 </section>
 </main>
@@ -279,7 +293,7 @@ const jsonLd = {
 <div class="lista" data-lista>
   <button type="button" class="kod s-bezi" data-kopiruj data-misto="sticky" aria-label="Zkopírovat slevový kód"><span data-kod></span><small>vlož v košíku</small></button>
   <div class="t s-bezi"><span>{T.odpocet.konciZa}</span><b data-odpocet-kratky>--</b></div>
-  <div class="t s-bez"><span data-lista-nazev>{P.kbc.nazev}</span><b data-lista-cena>{kc(P.kbc.cena)} Kč</b></div>
+  <div class="t s-bez"><span data-lista-nazev>{P.kbc.nazev}</span><b data-lista-cena>{kc(P.kbc.cena)} Kč</b><small class="x-on lista-doprava">{D.stitek}</small></div>
   <a class="cta" href={odkazProdukt(P.kbc)} rel="noopener" data-eshop data-koupit data-produkt="kbc" data-lista-tlacitko data-misto="sticky"><span>{T.lista.koupit}</span><small data-lista-produkt></small></a>
 </div>
 <div class="hlaska" data-hlaska role="status" aria-live="polite"></div>

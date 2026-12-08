@@ -16,6 +16,15 @@ export const AKCE = {
   konec: '2026-11-29T23:59:59+01:00',
 } as const;
 
+// ---- VÁNOCE: DOPRAVA ZDARMA ---------------------------------------------------
+// Mezi start a konec stránka ukazuje dopravu zdarma u základní hry a u balíčku KOMPLET.
+// Po datu "konec" se sama schová. Vypnout dřív = přepiš zapnuto na false.
+export const DOPRAVA = {
+  zapnuto: true,
+  start: '2026-12-07T00:00:00+01:00',
+  konec: '2026-12-20T23:59:59+01:00',
+} as const;
+
 export const ESHOP = 'https://www.dickobraz.cz';
 
 // ---- PRODUKTY ---------------------------------------------------------------
@@ -303,6 +312,15 @@ export const TEXTY = {
     nadpis2: 'hrajem?',
     nadpisBf1: '−25 % na Karty.',
     nadpisBf2: 'Do neděle 29. 11.',
+  },
+  doprava: {
+    paska: 'DOPRAVA ZDARMA · DORAZÍ DO VÁNOC · ',
+    stitek: '+ doprava zdarma',
+    stitekPod: 'Objednáš do 20. 12., dorazí do Vánoc.',
+    nad: 'Vánoce: Karty i KOMPLET',
+    velky: 'Doprava zdarma',
+    pod: 'Bez kódu. Doprava zdarma se v košíku odemkne sama.',
+    pravni: 'Doprava zdarma platí do 20. 12. 2026 23:59 na Karty bez cenzury (základní hru) i balíček KOMPLET při výběru přepravní služby GLS. Odemkne se automaticky, bez kódu. Akci nelze kombinovat s jinými akcemi ani slevami. Garance doručení do Vánoc platí pro objednávky do 20. 12. 2026 23:59.',
   },
   pravni: 'Sleva 25 % s kódem {kod} platí do 29. 11. 2026 na základní hru i rozšíření. Na balíček KOMPLET se nevztahuje.',
   lista: {
